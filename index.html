@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary! ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #ffe6ea;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+            max-width: 500px;
+            width: 90%;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+        h1 {
+            color: #ff4d6d;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        .gif-container {
+            width: 100%;
+            height: 200px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .gif-container img {
+            max-height: 100%;
+            border-radius: 15px;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            height: 80px;
+            position: relative;
+        }
+        button {
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.1s ease, font-size 0.1s ease;
+        }
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+        #noBtn {
+            background-color: #adc178;
+            color: white;
+            position: absolute;
+            left: 55%;
+        }
+        /* Heart Animation */
+        .heart {
+            position: absolute;
+            color: #ff85a2;
+            font-size: 20px;
+            animation: floatUp 4s linear infinite;
+            opacity: 0;
+            bottom: -50px;
+            pointer-events: none;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-105vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <h1 id="questionText">Will you be my Valentine / Date forever? ❤️</h1>
+        <div class="gif-container">
+            <!-- Cute Milk & Mocha bear placeholder GIF -->
+            <img id="displayGif" src="https://tenor.com" alt="Cute animation">
+        </div>
+        <div class="btn-group">
+            <button id="yesBtn" onclick="celebrate()">Yes!</button>
+            <button id="noBtn" onmouseover="shrinkAndMoveNoButton()">No</button>
+        </div>
+    </div>
+
+    <script>
+        let noClicks = 0;
+        let yesSize = 1.2;
+        let noSize = 1.2;
+
+        // Create Background Floating Hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+            heart.style.fontSize = Math.random() * 20 + 15 + "px";
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+        setInterval(createHeart, 300);
+
+        // Runaway & Shrinking No Button Mechanism
+        function shrinkAndMoveNoButton() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            
+            noClicks++;
+
+            // 1. Make Yes Button bigger
+            yesSize += 0.15;
+            yesBtn.style.transform = `scale(${yesSize})`;
+
+            // 2. Make No Button smaller
+            noSize -= 0.1;
+            if (noSize < 0.3) {
+                noBtn.style.display = 'none'; // disappear completely if they persist!
+            } else {
+                noBtn.style.transform = `scale(${noSize})`;
+            }
+
+            // 3. Teleport No Button to a random spot inside the viewable container boundaries
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 80);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        // Action when Yes is clicked
+        function celebrate() {
+            const container = document.getElementById('mainContainer');
+            const questionText = document.getElementById('questionText');
+            const displayGif = document.getElementById('displayGif');
+            const btnGroup = document.querySelector('.btn-group');
+
+            // Change Text and GIF to celebration mood
+            questionText.innerHTML = "Yayyy! Best Day Ever! 🥰 ❤️";
+            displayGif.src = "https://tenor.com"; // Kissing Bears GIF
+            
+            // Remove buttons
+            btnGroup.innerHTML = "";
+
+            // Explode extra hearts
+            for(let i=0; i<50; i++) {
+                setTimeout(createHeart, i * 20);
+            }
+        }
+    </script>
+</body>
+</html>
